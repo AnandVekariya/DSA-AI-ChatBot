@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - Setup Ready</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .status {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .phase-list {
+            text-align: left;
+            margin: 20px 0;
+        }
+        
+        .phase {
+            background: #e9ecef;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        
+        .phase.completed {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .phase.pending {
+            border-left-color: #ffc107;
+            background: #fff3cd;
+        }
+        
+        .btn {
+            background: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Chatbot with RAG</h1>
+        <p>Flask setup is ready! You can now build the phases gradually.</p>
+        
+        <div class="status">
+            <h3>📊 Current Status</h3>
+            <p id="status">Checking...</p>
+        </div>
+        
+        <div class="phase-list">
+            <h3>🚀 Development Phases</h3>
+            
+            <div class="phase completed">
+                <strong>✅ Phase 0: Flask Setup</strong>
+                <p>Basic Flask application structure created</p>
+            </div>
+            
+            <div class="phase pending">
+                <strong>⏳ Phase 1: Web Scraping</strong>
+                <p>Implement web scraping functionality (Week 1)</p>
+            </div>
+            
+            <div class="phase pending">
+                <strong>⏳ Phase 2: Data Storage & Cleaning</strong>
+                <p>Add data processing and storage (Week 2)</p>
+            </div>
+            
+            <div class="phase pending">
+                <strong>⏳ Phase 3: RAG Implementation</strong>
+                <p>Implement Retrieval Augmented Generation (Week 3)</p>
+            </div>
+            
+            <div class="phase pending">
+                <strong>⏳ Phase 4: LLM Integration</strong>
+                <p>Connect to LLM for AI responses (Week 4)</p>
+            </div>
+        </div>
+        
+        <button class="btn" onclick="checkStatus()">Check Status</button>
+        <button class="btn" onclick="location.reload()">Refresh</button>
+    </div>
+
+    <script>
+        function checkStatus() {
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('status').innerHTML = 
+                        `✅ ${data.message}`;
+                })
+                .catch(error => {
+                    document.getElementById('status').innerHTML = 
+                        `❌ Error: ${error.message}`;
+                });
+        }
+        
+        // Check status on page load
+        checkStatus();
+    </script>
+</body>
+</html>
